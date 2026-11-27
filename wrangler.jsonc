@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sweetleaf-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // The page is rendered by the Worker on each request (so past concerts drop off on their own),
+  // and every file in site/static is bundled into the Worker by scripts/build.mjs.
+  "rules": [
+    { "type": "Data", "globs": ["**/*.webp", "**/*.png", "**/*.jpg", "**/*.woff2"], "fallthrough": true },
+    { "type": "Text", "globs": ["**/*.css", "**/*.txt"], "fallthrough": true }
+  ],
+
+  "routes": [
+    { "pattern": "sweetleaf.pl", "custom_domain": true },
+    { "pattern": "www.sweetleaf.pl", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,188 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/bricolage-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/bricolage-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --plum: #17121a;
+  --wood: #2a1e1a;
+  --beige: #e9dcc6;
+  --beige-card: #f4ecdd;
+  --cream: #efe3cf;
+  --cream-dim: #d9cbb4;
+  --taupe: #a9907a;
+  --mauve: #6b5a58;
+  --amber: #f2b65a;
+  --blue: #8496bd;
+  --pad: 4vw;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--plum);
+  color: var(--cream);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  line-height: 1.4;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, p, ul { margin: 0; }
+ul { list-style: none; padding: 0; }
+
+/* header */
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px 32px; padding: 14px var(--pad);
+}
+.nav { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.nav a, .top-link { padding: 10px 0; font-weight: 600; font-size: 17px; }
+.nav a:hover { color: var(--amber); }
+.top-link { color: var(--amber); }
+
+/* hero */
+.hero { position: relative; }
+.hero-photo {
+  width: 100%;
+  height: clamp(560px, calc(100svh - 64px), 960px);
+  object-fit: cover;
+  object-position: 50% 57.6%;
+}
+.hero-logo {
+  position: absolute; left: 50%; top: 15.6%;
+  transform: translateX(-50%);
+  width: min(480px, 72vw);
+}
+.hero-logo img { width: 100%; height: auto; filter: drop-shadow(0 14px 26px rgba(20, 4, 4, .45)); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px;
+  border-radius: 999px; font-weight: 700; font-size: 17px;
+}
+.btn-amber { background: var(--amber); color: var(--plum); min-height: 56px; padding: 0 30px; font-size: 18px; }
+.btn-amber:hover { background: #f6c77d; }
+.btn-dark { background: var(--plum); color: var(--cream); }
+.pill {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  border: 1.5px solid currentColor; border-radius: 999px; font-weight: 600; font-size: 15px;
+}
+.pill-link { border-color: var(--mauve); font-size: 16px; }
+.pill-link:hover { border-color: var(--amber); color: var(--amber); }
+.underline { display: inline-block; margin-top: 28px; padding: 10px 0; font-weight: 600; border-bottom: 1.5px solid var(--taupe); }
+
+/* music */
+.music {
+  padding: 140px var(--pad);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 64px 96px;
+}
+.record { flex: 0 1 620px; min-width: 0; position: relative; aspect-ratio: 620 / 500; }
+.record-disc {
+  position: absolute; left: 28%; top: 3%; width: 70%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, #0c0a0b 0 2px, #1c1a1b 2px 4px);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, .45);
+}
+.record-label { position: absolute; left: 55%; top: 30%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: var(--amber); }
+.record-cover {
+  position: absolute; left: 0; top: 2%; width: 72%; aspect-ratio: 1; height: auto;
+  object-fit: cover; transform: rotate(-3deg); box-shadow: 0 26px 44px rgba(0, 0, 0, .5);
+}
+.music-text { flex: 1 1 380px; min-width: 0; }
+.eyebrow { font-weight: 600; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+.album-title { font-weight: 700; font-size: clamp(44px, 5vw, 80px); line-height: .95; letter-spacing: -0.03em; margin-bottom: 10px; }
+.album-date { font-size: 18px; color: var(--taupe); }
+.music-text .btn-amber { margin-top: 28px; }
+.platforms { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; font-weight: 600; font-size: 16px; }
+.platforms a { padding: 10px 0; border-bottom: 1.5px solid var(--mauve); }
+.platforms a:hover { border-color: var(--amber); }
+
+/* full-width photos between sections */
+.strip { width: 100%; height: clamp(300px, 39vw, 560px); object-fit: cover; }
+.strip-studio { object-position: 50% 58%; }
+.strip-garaz { object-position: 50% 55%; }
+.strip-duo { height: clamp(300px, 43vw, 620px); object-position: 50% 40%; }
+
+/* section headings */
+.big { font-weight: 700; font-size: clamp(56px, 9vw, 136px); line-height: .9; letter-spacing: -0.04em; }
+.big-small { font-size: clamp(48px, 6vw, 92px); margin-bottom: 20px; }
+
+/* concerts */
+.concerts { padding: 120px var(--pad); background: var(--beige); color: var(--plum); }
+.concerts-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 56px; }
+.fish { width: min(280px, 60vw); height: auto; border: 6px solid var(--plum); }
+.gigs { display: flex; flex-direction: column; gap: 12px; max-width: 1100px; }
+.gig {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px;
+  padding: 24px 28px; background: var(--beige-card); border-radius: 18px;
+}
+.gig-date { flex: 0 0 170px; }
+.gig-date time { display: block; font-weight: 700; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.gig-date span, .gig-place span { display: block; font-size: 16px; color: #6b5446; margin-top: 6px; }
+.gig-place { flex: 1 1 280px; min-width: 0; }
+.gig-place strong { display: block; font-weight: 600; font-size: 26px; line-height: 1.15; }
+.gigs-empty { font-size: 20px; }
+
+/* band */
+.band { background: var(--wood); padding: 120px var(--pad); }
+.band .big { margin-bottom: 48px; }
+.band-photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 70%; border-radius: 6px; }
+.band-text { margin-top: 72px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 48px 96px; }
+.bio { flex: 1 1 420px; min-width: 0; font-size: 22px; line-height: 1.5; max-width: 32ch; color: var(--cream-dim); margin-right: auto; }
+.members { flex: 0 1 620px; min-width: min(100%, 420px); border-top: 1.5px solid var(--cream); }
+.members li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #4a3b34;
+  font-weight: 600; font-size: 22px;
+}
+.members .role { font-weight: 400; font-size: 18px; color: var(--blue); }
+
+/* contact */
+.contact {
+  padding: 120px var(--pad);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px;
+}
+.muted { font-size: 17px; color: var(--taupe); }
+.email {
+  display: inline-block; margin-top: 10px; font-weight: 700;
+  font-size: clamp(26px, 3.6vw, 52px); letter-spacing: -0.02em;
+  border-bottom: 2px solid var(--amber); overflow-wrap: anywhere;
+}
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* footer */
+.foot {
+  border-top: 1px solid #3a2e30; padding: 28px var(--pad);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+}
+.foot img { height: 40px; width: auto; }
+.foot span { font-size: 14px; color: var(--taupe); }
+
+@media (max-width: 700px) {
+  .music, .band, .concerts, .contact { padding-top: 88px; padding-bottom: 88px; }
+  .music { gap: 48px; }
+  .record { flex-basis: 100%; }
+  .band-text { margin-top: 48px; }
+  .members li { font-size: 19px; }
+  .gig { padding: 20px; gap: 12px 24px; }
+  .gig-date { flex-basis: 110px; }
+  .gig-date time { font-size: 32px; }
+}
