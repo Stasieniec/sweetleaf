@@ -4,7 +4,9 @@ const spotify = 'https://open.spotify.com/artist/7GVFIPYHtusA9YpnlPo2gP';
 
 export default {
   url: 'https://sweetleaf.pl',
-  description: 'sweetleaf, zespół rock / indie.',
+  title: 'sweetleaf · zespół rock / indie',
+  description: 'Zespół rock / indie. Nowy album „Sweetleaf”. Koncerty, współpraca, media: sweetleaf.hq@gmail.com.',
+  genre: ['rock', 'indie'],
 
   album: {
     title: 'Sweetleaf',

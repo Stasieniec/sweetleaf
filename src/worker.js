@@ -1,11 +1,13 @@
 import content from './content.js';
 import { render } from './page.js';
 import assets from '../build/assets.js';
+import { builtOn } from '../build/meta.js'; // date of the last build, for the sitemap
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'strict-transport-security': 'max-age=31536000',
 };
 
 const HTML_HEADERS = {
@@ -23,16 +25,18 @@ const asset = (path) => {
 };
 
 const sitemap = (url) =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}/</loc></url></urlset>\n`;
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}/</loc><lastmod>${builtOn}</lastmod></url></urlset>\n`;
 
 const robots = (url) => `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`;
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
 
-    if (url.hostname.startsWith('www.')) {
-      url.hostname = url.hostname.slice(4);
+    if (!local && (url.protocol === 'http:' || url.hostname.startsWith('www.'))) {
+      url.protocol = 'https:';
+      url.hostname = url.hostname.replace(/^www\./, '');
       return Response.redirect(url.toString(), 301);
     }
 

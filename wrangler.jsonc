@@ -8,8 +8,8 @@
   // The page is rendered by the Worker on each request (so past concerts drop off on their own),
   // and every file in site/static is bundled into the Worker by scripts/build.mjs.
   "rules": [
-    { "type": "Data", "globs": ["**/*.webp", "**/*.png", "**/*.jpg", "**/*.woff2"], "fallthrough": true },
-    { "type": "Text", "globs": ["**/*.css", "**/*.txt"], "fallthrough": true }
+    { "type": "Data", "globs": ["**/*.webp", "**/*.png", "**/*.jpg", "**/*.woff2", "**/*.ico"], "fallthrough": true },
+    { "type": "Text", "globs": ["**/*.css", "**/*.txt", "**/*.webmanifest"], "fallthrough": true }
   ],
 
   "routes": [

@@ -33,6 +33,77 @@ function concertRows(concerts, now) {
     .join('')}</ul>`;
 }
 
+const OG_ALT = 'sweetleaf: pięciu członków zespołu przy stole przed czerwoną ścianą, nad nimi logo zespołu';
+
+// schema.org data for search engines: the site, the band, the album, and upcoming concerts
+// (concerts only while the section is shown on the page).
+function structuredData(c, { a, socials, showConcerts, now }) {
+  const site = `${c.url}/`;
+  const band = { '@id': `${site}#band` };
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      url: site,
+      name: 'sweetleaf',
+      alternateName: 'Sweetleaf',
+      inLanguage: 'pl-PL',
+      publisher: band,
+    },
+    {
+      '@type': 'MusicGroup',
+      ...band,
+      name: 'sweetleaf',
+      alternateName: 'Sweetleaf',
+      url: site,
+      logo: `${c.url}${a('/icon-512.png')}`,
+      image: `${c.url}${a('/og.jpg')}`,
+      genre: c.genre,
+      ...(c.email ? { email: `mailto:${c.email}` } : {}),
+      sameAs: socials.map((s) => s.url),
+      member: c.members.map((m) => ({
+        '@type': 'OrganizationRole',
+        roleName: m.role,
+        member: { '@type': 'Person', name: m.name },
+      })),
+    },
+  ];
+  if (c.album.title) {
+    graph.push({
+      '@type': 'MusicAlbum',
+      '@id': `${site}#album`,
+      name: c.album.title,
+      byArtist: band,
+      image: `${c.url}${a('/img/cover.webp')}`,
+      url: c.album.spotify,
+    });
+  }
+  if (showConcerts) {
+    const today = todayInPoland(now);
+    for (const g of c.concerts.list || []) {
+      if (!g.date || g.date < today) continue;
+      graph.push({
+        '@type': 'MusicEvent',
+        name: `sweetleaf: ${g.city}${g.venue ? `, ${g.venue}` : ''}`,
+        startDate: g.date,
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: {
+          '@type': 'Place',
+          name: g.venue || g.city,
+          address: { '@type': 'PostalAddress', addressLocality: g.city, addressCountry: 'PL' },
+        },
+        performer: band,
+        organizer: band,
+        image: `${c.url}${a('/og.jpg')}`,
+        ...(g.tickets ? { offers: { '@type': 'Offer', url: g.tickets, availability: 'https://schema.org/InStock' } } : {}),
+        ...(g.free ? { isAccessibleForFree: true } : {}),
+      });
+    }
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
 export function render(content, { asset, now }) {
   const c = content;
   const a = (p) => asset(p);
@@ -41,24 +112,16 @@ export function render(content, { asset, now }) {
   const platforms = c.album.platforms.filter((p) => p.url);
   const showConcerts = Boolean(c.concerts.show);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'MusicGroup',
-    name: 'sweetleaf',
-    url: c.url,
-    image: `${c.url}${a('/og.jpg')}`,
-    genre: ['rock', 'indie'],
-    sameAs: socials.map((s) => s.url),
-    member: c.members.map((m) => ({ '@type': 'Person', name: m.name, roleName: m.role })),
-  };
+  const jsonLd = structuredData(c, { a, socials, showConcerts, now });
 
   return `<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sweetleaf</title>
+<title>${esc(c.title)}</title>
 <meta name="description" content="${esc(c.description)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${c.url}/">
 <meta name="theme-color" content="#17121a">
 <meta property="og:type" content="website">
@@ -68,12 +131,20 @@ export function render(content, { asset, now }) {
 <meta property="og:description" content="${esc(c.description)}">
 <meta property="og:url" content="${c.url}/">
 <meta property="og:image" content="${c.url}${a('/og.jpg')}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(OG_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="${a('/favicon-32.png')}">
-<link rel="icon" type="image/png" sizes="512x512" href="${a('/icon-512.png')}">
+<meta name="twitter:title" content="sweetleaf">
+<meta name="twitter:description" content="${esc(c.description)}">
+<meta name="twitter:image" content="${c.url}${a('/og.jpg')}">
+<meta name="twitter:image:alt" content="${esc(OG_ALT)}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="${a('/favicon-48.png')}">
+<link rel="icon" type="image/png" sizes="192x192" href="${a('/icon-192.png')}">
 <link rel="apple-touch-icon" href="${a('/apple-touch-icon.png')}">
+<link rel="manifest" href="${a('/site.webmanifest')}">
 <link rel="preload" href="${a('/fonts/bricolage-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="${a('/img/hero.webp')}" imagesrcset="${a('/img/hero-800.webp')} 800w, ${a('/img/hero.webp')} 1333w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="${a('/styles.css')}">
