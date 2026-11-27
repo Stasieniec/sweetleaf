@@ -7,7 +7,7 @@ export default {
   description: 'sweetleaf, zespół rock / indie.',
 
   album: {
-    title: '',      // np. 'Tytuł albumu'
+    title: 'Sweetleaf',
     released: '',   // np. '12.12.2026'
     spotify,        // link pod przyciskiem "słuchaj na Spotify"
     platforms: [
@@ -39,7 +39,7 @@ export default {
     { name: 'Wojciech Wasilewski', role: 'klawisze' },
   ],
 
-  email: '',        // np. 'kontakt@sweetleaf.pl'
+  email: 'sweetleaf.hq@gmail.com',
   emailLabel: 'koncerty, współpraca, media',
 
   socials: [
